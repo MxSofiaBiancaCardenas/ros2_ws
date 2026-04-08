@@ -6,9 +6,11 @@
     <let name="rviz_config_path"
         value="$(find-pkg-share robot_description)/rviz/urdf_config.rviz"/>
 
+    <arg name="use_mock_component" default="true" />
+
     <node pkg="robot_state_publisher" exec="robot_state_publisher">
         <param name="robot_description"
-            value="$(command 'xacro $(var urdf_path)')" />
+            value="$(command 'xacro $(var urdf_path) use_mock_component:=$(var use_mock_commponent)')" />
     </node>
 
     <node pkg="controller_manager" exec="ros2_control_node">
