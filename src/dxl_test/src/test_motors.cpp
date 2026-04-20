@@ -11,12 +11,12 @@ int main()
 
     auto driver = XL330Driver("dev/ttyACM0");
     driver.init();
-    std::this_thread::sleep_for(ls);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
 
     // TEST Velocity control
     driver.activateWithVelocityMode(dxl_id_1);
     driver.activateWithVelocityMode(dxl_id_2);
-    driver.setTargetVelocityRadianPerSec(dxl_id_1, 3.14159)
+    driver.setTargetVelocityRadianPerSec(dxl_id_1, 3.14159);
 
     return 0;
 }
